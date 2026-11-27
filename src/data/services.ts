@@ -1,3 +1,5 @@
+import type { HubLang } from './i18n';
+
 export type ServiceIconKey = 'korean' | 'math' | 'hangulSim' | 'mathCard';
 
 export type PastelAccent = 'sky' | 'mint' | 'peach' | 'lavender';
@@ -7,6 +9,7 @@ export interface HaebolService {
   title: string;
   category: string;
   description: string;
+  localized: Record<HubLang, { title: string; description: string }>;
   domain: string;
   href: string;
   icon: ServiceIconKey;
@@ -47,6 +50,12 @@ export const HAEBOL_SERVICES: HaebolService[] = [
     title: '해볼한국어',
     category: '한국어 학습',
     description: '다국어 한국어 학습',
+    localized: {
+      ko: { title: '해볼한국어', description: '다국어 한국어 학습' },
+      en: { title: 'HAEBOL Korean', description: 'Multilingual Korean' },
+      vi: { title: 'HAEBOL Tiếng Hàn', description: 'Học tiếng Hàn đa ngữ' },
+      bn: { title: 'HAEBOL কোরিয়ান', description: 'বহুভাষী কোরিয়ান শিক্ষা' },
+    },
     domain: 'ko.haebol.com',
     href: 'https://ko.haebol.com',
     icon: 'korean',
@@ -59,6 +68,12 @@ export const HAEBOL_SERVICES: HaebolService[] = [
     title: '해볼수학',
     category: '수학 학습',
     description: '기초 누적연산',
+    localized: {
+      ko: { title: '해볼수학', description: '기초 누적연산' },
+      en: { title: 'HAEBOL Math', description: 'Daily Math Drills' },
+      vi: { title: 'HAEBOL Toán', description: 'Luyện tính cơ bản' },
+      bn: { title: 'HAEBOL গণিত', description: 'মৌলিক গণিত অনুশীলন' },
+    },
     domain: 'math.haebol.com',
     href: 'https://math.haebol.com',
     icon: 'math',
@@ -71,6 +86,12 @@ export const HAEBOL_SERVICES: HaebolService[] = [
     title: '졸라한글맨',
     category: '한글 콘텐츠',
     description: '한글 학습 시뮬레이션',
+    localized: {
+      ko: { title: '졸라한글맨', description: '한글 학습 시뮬레이션' },
+      en: { title: 'Jolla HangulMan', description: 'Hangul Simulation' },
+      vi: { title: 'Jolla HangulMan', description: 'Mô phỏng học Hangul' },
+      bn: { title: 'Jolla HangulMan', description: 'হাঙ্গুল সিমুলেশন' },
+    },
     domain: 'jk.haebol.com',
     href: 'https://jk.haebol.com',
     icon: 'hangulSim',
@@ -83,6 +104,12 @@ export const HAEBOL_SERVICES: HaebolService[] = [
     title: '졸라수학맨',
     category: '수학 포카',
     description: '수학 개념 포카',
+    localized: {
+      ko: { title: '졸라수학맨', description: '수학 개념 포카' },
+      en: { title: 'Jolla MathMan', description: 'Math Concept Cards' },
+      vi: { title: 'Jolla MathMan', description: 'Thẻ khái niệm Toán' },
+      bn: { title: 'Jolla MathMan', description: 'গণিত কনসেপ্ট কার্ড' },
+    },
     domain: 'jm.haebol.com',
     href: 'https://jm.haebol.com',
     icon: 'mathCard',

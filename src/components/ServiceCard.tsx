@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { HUB_UI_COPY, buildSubdomainUrl, type HubLang } from '../data/i18n';
 import type { HaebolService, PastelAccent, ServiceIconKey } from '../data/services';
 import {
   HaebolManduWarm,
@@ -9,6 +10,7 @@ import {
 
 interface ServiceCardProps {
   service: HaebolService;
+  lang: HubLang;
 }
 
 const ACCENT_STYLES: Record<
@@ -49,15 +51,18 @@ function ServiceCharacter({ iconKey }: { iconKey: ServiceIconKey }) {
   }
 }
 
-export function ServiceCard({ service }: ServiceCardProps) {
+export function ServiceCard({ service, lang }: ServiceCardProps) {
   const accent = ACCENT_STYLES[service.accent];
+  const { title, description } = service.localized[lang];
+  const uiCopy = HUB_UI_COPY[lang];
+  const targetHref = buildSubdomainUrl(service.href, lang);
 
   return (
     <a
-      href={service.href}
+      href={targetHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${service.title} — ${service.description}${service.comingSoon ? ' (준비 중)' : ''} 새 창에서 열기`}
+      aria-label={`${title} — ${description} (${uiCopy.opensInNewTabSuffix})`}
       className={[
         'group relative flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-3.5 sm:p-5',
         'transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out',
@@ -67,7 +72,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
         accent.cardHover,
       ].join(' ')}
     >
-      {/* Top row: Character mascot + Top-right status badge / external link cue */}
+      {/* Top row: Character mascot + external link cue */}
       <div className="flex items-start justify-between gap-1.5 sm:gap-3">
         <div className="flex h-8 items-center transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transform-none sm:h-9">
           <ServiceCharacter iconKey={service.icon} />
@@ -76,7 +81,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
         <div className="flex items-center shrink-0">
           {service.comingSoon ? (
             <span className="inline-flex items-center rounded-md border border-slate-200/80 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium tracking-tight text-slate-500 whitespace-nowrap shrink-0 sm:px-2 sm:text-[11px]">
-              준비 중
+              {uiCopy.comingSoonLabel}
             </span>
           ) : (
             <ArrowUpRight
@@ -94,8 +99,8 @@ export function ServiceCard({ service }: ServiceCardProps) {
       {/* Text block (single-line mobile-safe sizing to prevent awkward line wraps in 2-col layout) */}
       <div className="mt-2.5 min-w-0 sm:mt-3.5">
         <div className="flex items-center justify-between gap-1">
-          <h2 className="truncate whitespace-nowrap text-[15px] font-bold tracking-[-0.03em] text-slate-900 sm:text-[19px] sm:tracking-[-0.02em]">
-            {service.title}
+          <h2 className="truncate whitespace-nowrap text-[14.5px] font-bold tracking-[-0.03em] text-slate-900 sm:text-[19px] sm:tracking-[-0.02em]">
+            {title}
           </h2>
           {service.comingSoon && (
             <ArrowUpRight
@@ -108,8 +113,8 @@ export function ServiceCard({ service }: ServiceCardProps) {
             />
           )}
         </div>
-        <p className="mt-1 truncate whitespace-nowrap text-[11.5px] leading-snug font-normal tracking-[-0.03em] text-slate-500 sm:text-[14.5px] sm:tracking-[-0.01em]">
-          {service.description}
+        <p className="mt-1 truncate whitespace-nowrap text-[11.5px] leading-snug font-normal tracking-[-0.02em] text-slate-500 sm:text-[14.5px] sm:tracking-[-0.01em]">
+          {description}
         </p>
       </div>
     </a>

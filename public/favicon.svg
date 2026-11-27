@@ -1,19 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#FFFFFF" />
-  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#E2E8F0" stroke-width="2" />
-  <g transform="translate(-5, -4) scale(0.84)">
-    <ellipse cx="38.2" cy="21.5" rx="6" ry="7" transform="rotate(-16 38.2 21.5)" fill="#EEDDC0" />
-    <ellipse cx="55.8" cy="21.5" rx="6" ry="7" transform="rotate(16 55.8 21.5)" fill="#EEDDC0" />
-    <ellipse cx="47" cy="18.2" rx="6.4" ry="8.2" fill="#F2E3C9" />
-    <path d="M47 19.5C30.8 19.5 19.5 31.4 19.5 46C19.5 60.2 31.6 67.5 47 67.5C62.4 67.5 74.5 60.2 74.5 46C74.5 31.4 63.2 19.5 47 19.5Z" fill="#F8EEDB" />
-    <ellipse cx="37.4" cy="42.4" rx="4.2" ry="4.6" fill="#2A1D17" />
-    <circle cx="36" cy="40.8" r="1.35" fill="#FFFFFF" />
-    <ellipse cx="56.6" cy="42.4" rx="4.2" ry="4.6" fill="#2A1D17" />
-    <circle cx="55.2" cy="40.8" r="1.35" fill="#FFFFFF" />
-    <ellipse cx="30.8" cy="49.2" rx="4.6" ry="2.6" fill="#F6B2BC" />
-    <ellipse cx="63.2" cy="49.2" rx="4.6" ry="2.6" fill="#F6B2BC" />
-    <path d="M42 47.9C42 47.4 42.5 47.1 43.1 47.1H50.9C51.5 47.1 52 47.4 52 47.9C52 52 49.8 54.6 47 54.6C44.2 54.6 42 52 42 47.9Z" fill="#963450" />
-    <path d="M43.9 51.7C44.7 50.6 45.8 50.1 47 50.1C48.2 50.1 49.3 50.6 50.1 51.7C49.3 53.4 48.2 54.2 47 54.2C45.8 54.2 44.7 53.4 43.9 51.7Z" fill="#F3839B" />
-    <circle cx="19" cy="51" r="9.5" fill="#FCD34D" />
+  <g transform="translate(-8.5, -7) scale(0.95)">
+    <!-- Flat subtle crown pleats -->
+    <ellipse cx="35.6" cy="21.5" rx="5.8" ry="6.8" transform="rotate(-16 35.6 21.5)" fill="#DCE4EE" />
+    <ellipse cx="52.4" cy="21.5" rx="5.8" ry="6.8" transform="rotate(16 52.4 21.5)" fill="#DCE4EE" />
+    <ellipse cx="44" cy="18.2" rx="6.2" ry="8" fill="#E4EBF3" />
+
+    <!-- Flat soft white body (borderless) -->
+    <path d="M44 19.5C28.2 19.5 17 31.4 17 45.8C17 59.8 28.8 67 44 67C59.2 67 71 59.8 71 45.8C71 31.4 59.8 19.5 44 19.5Z" fill="#EFF3F8" />
+
+    <!-- Subtle pleat notches -->
+    <path d="M37.8 22.8L39.4 25.8M44 21.2V24.8M50.2 22.8L48.6 25.8" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Left round eye -->
+    <ellipse cx="34.4" cy="42.2" rx="4.3" ry="4.7" fill="#231815" />
+    <circle cx="33.1" cy="40.6" r="1.4" fill="#FFFFFF" />
+
+    <!-- Right cute wink -->
+    <path d="M48.2 42.6C50.1 38.4 55.7 38.4 57.8 42.4" stroke="#231815" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Soft pink blush -->
+    <ellipse cx="28" cy="49.4" rx="5" ry="2.8" fill="#F8BAC5" />
+    <ellipse cx="59.2" cy="49" rx="5" ry="2.8" fill="#F8BAC5" />
+
+    <!-- Happy smile -->
+    <path d="M39.2 48.2C39.2 47.7 39.7 47.4 40.3 47.4H47.7C48.3 47.4 48.8 47.7 48.8 48.2C48.8 52.1 46.7 54.5 44 54.5C41.3 54.5 39.2 52.1 39.2 48.2Z" fill="#8E2B46" />
+    <path d="M41.1 51.8C41.9 50.8 42.9 50.3 44 50.3C45.1 50.3 46.1 50.8 46.9 51.8C46.1 53.4 45.1 54.1 44 54.1C42.9 54.1 41.9 53.4 41.1 51.8Z" fill="#F47D96" />
+
+    <!-- Right hand -->
+    <ellipse cx="66.6" cy="51.4" rx="4.3" ry="4.7" fill="#DCE4EE" />
+
+    <!-- Golden orb -->
+    <circle cx="17.5" cy="52" r="9.6" fill="#FBBF24" />
+
+    <!-- Left hand hugging orb -->
+    <ellipse cx="20.6" cy="53.6" rx="5" ry="2.8" transform="rotate(20 20.6 53.6)" fill="#DCE4EE" />
   </g>
 </svg>
