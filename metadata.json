@@ -1,0 +1,6 @@
+{
+  "name": "HAEBOL — 교육 콘텐츠 허브",
+  "description": "배우고, 만들고, 성장하는 교육 콘텐츠. 해볼한국어, 해볼수학, 졸라한글맨, 졸라수학맨 통합 허브.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
