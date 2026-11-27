@@ -64,7 +64,7 @@ export const HAEBOL_SERVICES: HaebolService[] = [
     icon: 'math',
     accent: 'mint',
     group: 'haebol',
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     id: 'jolla-hangul',
@@ -76,7 +76,7 @@ export const HAEBOL_SERVICES: HaebolService[] = [
     icon: 'hangulSim',
     accent: 'peach',
     group: 'jollaman',
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     id: 'jolla-math',
@@ -88,7 +88,7 @@ export const HAEBOL_SERVICES: HaebolService[] = [
     icon: 'mathCard',
     accent: 'lavender',
     group: 'jollaman',
-    comingSoon: true,
+    comingSoon: false,
   },
 ];
 
