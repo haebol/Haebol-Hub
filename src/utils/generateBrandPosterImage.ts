@@ -52,15 +52,15 @@ const SERVICE_ITEMS: ServiceItem[] = [
     tagColor: '#059669',
   },
   {
-    name: '졸라한글맨',
+    name: 'J-man한글',
     tag: '한글 콘텐츠',
-    desc: '한글 나라 고생 배틀!',
+    desc: '한글 학습 시뮬레이션',
     tint: '#FFF7ED',
     border: '#FFEDD5',
     tagColor: '#EA580C',
   },
   {
-    name: '졸라수학맨',
+    name: 'J-man수학',
     tag: '수학 포카',
     desc: '수학 포카, 어디까지 모아봤니?',
     tint: '#F5F3FF',
@@ -89,8 +89,8 @@ const DOMAINS = [
   { host: 'haebol.com', label: '통합 허브' },
   { host: 'ko.haebol.com', label: '해볼한국어' },
   { host: 'math.haebol.com', label: '해볼수학' },
-  { host: 'jk.haebol.com', label: '졸라한글맨' },
-  { host: 'jm.haebol.com', label: '졸라수학맨' },
+  { host: 'jk.haebol.com', label: 'J-man한글' },
+  { host: 'jm.haebol.com', label: 'J-man수학' },
 ];
 
 const ROLES = [
@@ -99,12 +99,12 @@ const ROLES = [
     text: '해볼은 체계적인 학습 시스템과 교육자료를 만든다.',
   },
   {
-    title: '졸라맨',
-    text: '졸라맨은 캐릭터를 중심으로 재미있는 학습 콘텐츠를 선보인다.',
+    title: 'J-man',
+    text: 'J-man은 캐릭터를 중심으로 재미있는 학습 콘텐츠를 선보인다.',
   },
   {
     title: '해볼 유튜브',
-    text: '해볼 유튜브는 해볼과 졸라맨의 교육 콘텐츠를 영상으로 확장한다.',
+    text: '해볼 유튜브는 해볼과 J-man의 교육 콘텐츠를 영상으로 확장한다.',
   },
   {
     title: '해볼의 기록생활',

@@ -176,7 +176,7 @@ export function HaebolManduWhite(props: SVGProps<SVGSVGElement>) {
 }
 
 /**
- * 졸라맨 (Pink-Shoes Cheer Pose)
+ * J-man (Pink-Shoes Cheer Pose)
  */
 export function JollaManPink(props: SVGProps<SVGSVGElement>) {
   return (
@@ -219,7 +219,7 @@ export function JollaManPink(props: SVGProps<SVGSVGElement>) {
 }
 
 /**
- * 졸라맨 (Purple-Shoes Action Pose)
+ * J-man (Purple-Shoes Action Pose)
  */
 export function JollaManPurple(props: SVGProps<SVGSVGElement>) {
   return (

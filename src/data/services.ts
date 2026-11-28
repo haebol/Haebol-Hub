@@ -14,7 +14,7 @@ export interface HaebolService {
   href: string;
   icon: ServiceIconKey;
   accent: PastelAccent;
-  group: 'haebol' | 'jollaman';
+  group: 'haebol' | 'jman';
   comingSoon?: boolean;
 }
 
@@ -90,47 +90,47 @@ export const HAEBOL_SERVICES: HaebolService[] = [
     comingSoon: false,
   },
   {
-    id: 'jolla-hangul',
-    title: '졸라한글맨',
+    id: 'jman-hangul',
+    title: 'J-man한글',
     category: '한글 콘텐츠',
     description: '한글 학습 시뮬레이션',
     localized: {
-      ko: { title: '졸라한글맨', description: '한글 학습 시뮬레이션' },
-      en: { title: 'Jolla HangulMan', description: 'Hangul Simulation' },
-      vi: { title: 'Jolla HangulMan', description: 'Mô phỏng học Hangul' },
-      bn: { title: 'Jolla HangulMan', description: 'হাঙ্গুল সিমুলেশন' },
-      zh: { title: 'Jolla HangulMan', description: '韩文学习模拟' },
-      ru: { title: 'Jolla HangulMan', description: 'Симулятор хангыля' },
-      ja: { title: 'Jolla HangulMan', description: 'ハングル学習体験' },
-      mn: { title: 'Jolla HangulMan', description: 'Хангуль симуляци' },
+      ko: { title: 'J-man한글', description: '한글 학습 시뮬레이션' },
+      en: { title: 'J-man Hangul', description: 'Hangul Simulation' },
+      vi: { title: 'J-man Hangul', description: 'Mô phỏng học Hangul' },
+      bn: { title: 'J-man Hangul', description: 'হাঙ্গুল সিমুলেশন' },
+      zh: { title: 'J-man Hangul', description: '韩文学习模拟' },
+      ru: { title: 'J-man Hangul', description: 'Симулятор хангыля' },
+      ja: { title: 'J-man Hangul', description: 'ハングル学習体験' },
+      mn: { title: 'J-man Hangul', description: 'Хангуль симуляци' },
     },
     domain: 'jk.haebol.com',
     href: 'https://jk.haebol.com',
     icon: 'hangulSim',
     accent: 'peach',
-    group: 'jollaman',
+    group: 'jman',
     comingSoon: false,
   },
   {
-    id: 'jolla-math',
-    title: '졸라수학맨',
+    id: 'jman-math',
+    title: 'J-man수학',
     category: '수학 포카',
     description: '수학 개념 포카',
     localized: {
-      ko: { title: '졸라수학맨', description: '수학 개념 포카' },
-      en: { title: 'Jolla MathMan', description: 'Math Concept Cards' },
-      vi: { title: 'Jolla MathMan', description: 'Thẻ khái niệm Toán' },
-      bn: { title: 'Jolla MathMan', description: 'গণিত কনসেপ্ট কার্ড' },
-      zh: { title: 'Jolla MathMan', description: '数学概念卡片' },
-      ru: { title: 'Jolla MathMan', description: 'Математика в картах' },
-      ja: { title: 'Jolla MathMan', description: '算数コンセプトカード' },
-      mn: { title: 'Jolla MathMan', description: 'Математик карт' },
+      ko: { title: 'J-man수학', description: '수학 개념 포카' },
+      en: { title: 'J-man Math', description: 'Math Concept Cards' },
+      vi: { title: 'J-man Math', description: 'Thẻ khái niệm Toán' },
+      bn: { title: 'J-man Math', description: 'গণিত কনসেপ্ট কার্ড' },
+      zh: { title: 'J-man Math', description: '数学概念卡片' },
+      ru: { title: 'J-man Math', description: 'Математика в картах' },
+      ja: { title: 'J-man Math', description: '算数コンセプトカード' },
+      mn: { title: 'J-man Math', description: 'Математик карт' },
     },
     domain: 'jm.haebol.com',
     href: 'https://jm.haebol.com',
     icon: 'mathCard',
     accent: 'lavender',
-    group: 'jollaman',
+    group: 'jman',
     comingSoon: false,
   },
 ];
@@ -165,7 +165,7 @@ export const HAEBOL_ROLES: BrandRole[] = [
   },
   {
     index: '02',
-    name: '졸라맨',
+    name: 'J-man',
     role: '캐릭터를 중심으로 재미있는 학습 콘텐츠를 선보인다.',
     accentColor: '#EA580C',
     accentClass: 'text-[#EA580C]',
@@ -174,7 +174,7 @@ export const HAEBOL_ROLES: BrandRole[] = [
   {
     index: '03',
     name: '해볼클래스',
-    role: '해볼과 졸라맨의 교육 콘텐츠를 영상으로 확장한다.',
+    role: '해볼과 J-man의 교육 콘텐츠를 영상으로 확장한다.',
     accentColor: '#E11D48',
     accentClass: 'text-[#E11D48]',
     bgTint: '#FFF1F2',

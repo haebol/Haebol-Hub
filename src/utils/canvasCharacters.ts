@@ -349,7 +349,7 @@ export function drawManduWhite(
 }
 
 /**
- * 졸라맨 (Cheer Pose / Action Pose) — base box ~64x76
+ * J-man (Cheer Pose / Action Pose) — base box ~64x76
  */
 export function drawJollaMan(
   ctx: CanvasRenderingContext2D,

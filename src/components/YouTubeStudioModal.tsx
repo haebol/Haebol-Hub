@@ -77,7 +77,7 @@ const LAUNCH_CHECKLIST: {
       {
         id: 'upload-profile',
         title: '프로필 이미지(800×800) 업로드',
-        tip: '원형으로 잘리므로 중앙 여백이 충분한 해볼만두/졸라맨 이미지를 등록합니다.',
+        tip: '원형으로 잘리므로 중앙 여백이 충분한 해볼만두/J-man 이미지를 등록합니다.',
       },
       {
         id: 'upload-banner',
@@ -117,7 +117,7 @@ const LAUNCH_CHECKLIST: {
       {
         id: 'playlists',
         title: '기본 재생목록 4개 생성',
-        tip: '해볼한국어 · 해볼수학 · 졸라한글맨 · 졸라수학맨 재생목록을 미리 만들어두면 체계적입니다.',
+        tip: '해볼한국어 · 해볼수학 · J-man한글 · J-man수학 재생목록을 미리 만들어두면 체계적입니다.',
       },
     ],
   },
@@ -162,20 +162,20 @@ const THUMBNAIL_PRESETS: { label: string; config: ThumbnailConfig }[] = [
     },
   },
   {
-    label: '졸라한글맨 배틀',
+    label: 'J-man한글 시뮬레이션',
     config: {
-      seriesTag: '졸라한글맨',
-      headline: '한글 나라\n고생 배틀 시작!',
-      subline: '졸라맨과 재미있게 익히는 자음·모음',
+      seriesTag: 'J-man한글',
+      headline: '캐릭터와 함께하는\n한글 학습 시뮬레이션',
+      subline: 'J-man과 재미있게 익히는 자음·모음',
       theme: 'cream',
       mascot: 'jollaPink',
       badgeText: '캐릭터 한글',
     },
   },
   {
-    label: '졸라수학맨 포카',
+    label: 'J-man수학 포카',
     config: {
-      seriesTag: '졸라수학맨',
+      seriesTag: 'J-man수학',
       headline: '수학 개념 포카\n어디까지 모았니?',
       subline: '카드로 외우는 핵심 개념 정리',
       theme: 'lavender',
@@ -193,7 +193,7 @@ export function YouTubeStudioModal({ isOpen, onClose }: YouTubeStudioModalProps)
   const [bannerConfig, setBannerConfig] = useState<BannerConfig>({
     channelName: '해볼클래스',
     tagline: '한글부터 수학까지, 재미있게 배우는 교육 콘텐츠',
-    subInfo: '해볼한국어 · 해볼수학 · 졸라한글맨 · 졸라수학맨  |  haebol.com',
+    subInfo: '해볼한국어 · 해볼수학 · J-man한글 · J-man수학  |  haebol.com',
     theme: 'pastel',
     mascotLayout: 'both',
     showMoon: true,
@@ -313,8 +313,8 @@ export function YouTubeStudioModal({ isOpen, onClose }: YouTubeStudioModalProps)
 ✨ 이런 콘텐츠를 함께해요
 • 해볼한국어 — 다국어로 배우는 쉬운 한글 & 필수 교실 한국어
 • 해볼수학 — 잊어도 괜찮아, 매일 다시 만나는 기초 누적연산
-• 졸라한글맨 — 캐릭터와 함께하는 한글 나라 고생 배틀!
-• 졸라수학맨 — 카드로 모으는 재미있는 수학 개념 포카
+• J-man한글 — 캐릭터와 함께하는 한글 학습 시뮬레이션
+• J-man수학 — 카드로 모으는 재미있는 수학 개념 포카
 
 📅 업로드 안내
 ${schedule}
@@ -334,7 +334,7 @@ ${audience}
 ■ 콘텐츠 구성
 - 해볼한국어: 다국어 한국어 학습 및 교실 한국어 · 교과학습 기초
 - 해볼수학: 기초학력 향상을 위한 매일 누적연산 학습
-- 졸라한글맨 / 졸라수학맨: 캐릭터 기반 한글 시뮬레이션 및 수학 개념 포카
+- J-man한글 / J-man수학: 캐릭터 기반 한글 시뮬레이션 및 수학 개념 포카
 
 ■ 운영 일정
 ${schedule}
@@ -354,7 +354,7 @@ ${schedule}
     }
 
     const keywords =
-      '해볼, HAEBOL, 해볼클래스, 해볼한국어, 해볼수학, 졸라한글맨, 졸라수학맨, 다문화 한국어, 외국인 한국어, 초등 한국어, 교실 한국어, 기초학력, 초등 연산, 한글 공부, 수학 개념, 교육 콘텐츠';
+      '해볼, HAEBOL, 해볼클래스, 해볼한국어, 해볼수학, J-man한글, J-man수학, J-man, 다문화 한국어, 외국인 한국어, 초등 한국어, 교실 한국어, 기초학력, 초등 연산, 한글 공부, 수학 개념, 교육 콘텐츠';
 
     const uploadDefaultTemplate = `🌙 배우고, 만들고, 성장하는 교육 콘텐츠 — ${channelName}
 
@@ -373,7 +373,7 @@ ${schedule}
 
 📩 문의: ${email}
 
-#해볼 #해볼클래스 #HAEBOL #해볼한국어 #해볼수학 #졸라한글맨 #기초학력`;
+#해볼 #해볼클래스 #HAEBOL #해볼한국어 #해볼수학 #Jman한글 #Jman수학 #기초학력`;
 
     const pinnedComment = `안녕하세요! ${channelName}에 오신 것을 환영합니다 🌙
 영상을 보며 궁금한 점이나 "이런 한글·수학 자료도 만들어주세요!" 하는 아이디어가 있다면 편하게 댓글로 남겨주세요.
@@ -661,9 +661,9 @@ ${schedule}
                       <div className="mt-2 grid grid-cols-2 gap-2">
                         {(
                           [
-                            { id: 'both', label: '해볼만두 + 졸라맨' },
+                            { id: 'both', label: '해볼만두 + J-man' },
                             { id: 'mandu', label: '해볼만두 듀오' },
-                            { id: 'jollaman', label: '졸라맨 듀오' },
+                            { id: 'jollaman', label: 'J-man 듀오' },
                             { id: 'minimal', label: '텍스트 미니멀' },
                           ] as { id: BannerMascotLayout; label: string }[]
                         ).map((item) => (
@@ -766,9 +766,9 @@ ${schedule}
                           [
                             { id: 'manduWarm', label: '해볼만두 (따뜻한 해)' },
                             { id: 'manduWhite', label: '해볼만두 (화이트)' },
-                            { id: 'jollaPink', label: '졸라맨 (분홍 신발)' },
-                            { id: 'jollaPurple', label: '졸라맨 (보라 신발)' },
-                            { id: 'duo', label: '만두 & 졸라맨 함께' },
+                            { id: 'jollaPink', label: 'J-man (분홍 신발)' },
+                            { id: 'jollaPurple', label: 'J-man (보라 신발)' },
+                            { id: 'duo', label: '만두 & J-man 함께' },
                             { id: 'monogram', label: 'HAEBOL 달 모노그램' },
                           ] as { id: ProfileConfig['subject']; label: string }[]
                         ).map((item) => (
@@ -1267,8 +1267,8 @@ ${schedule}
                           [
                             { id: 'manduWarm', label: '해볼만두 (따뜻한 해)' },
                             { id: 'manduWhite', label: '해볼만두 (화이트)' },
-                            { id: 'jollaPink', label: '졸라맨 (분홍 신발)' },
-                            { id: 'jollaPurple', label: '졸라맨 (보라 신발)' },
+                            { id: 'jollaPink', label: 'J-man (분홍 신발)' },
+                            { id: 'jollaPurple', label: 'J-man (보라 신발)' },
                           ] as { id: MascotVariant; label: string }[]
                         ).map((item) => (
                           <button
