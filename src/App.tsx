@@ -6,11 +6,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { AdminPanelModal } from './components/AdminPanelModal';
-import { BrandGuideModal } from './components/BrandGuideModal';
 import { NaverBlogBrandIcon, YoutubeBrandIcon } from './components/BrandIcons';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { ServiceCard } from './components/ServiceCard';
-import { YouTubeStudioModal } from './components/YouTubeStudioModal';
 import {
   HUB_UI_COPY,
   detectInitialHubLang,
@@ -25,8 +23,6 @@ const NAVER_BLOG_URL = 'https://blog.naver.com/do_mandu';
 export default function App() {
   const [lang, setLang] = useState<HubLang>(() => detectInitialHubLang());
   const [isAdminOpen, setIsAdminOpen] = useState(false);
-  const [isBrandGuideOpen, setIsBrandGuideOpen] = useState(false);
-  const [isYoutubeStudioOpen, setIsYoutubeStudioOpen] = useState(false);
   const lastTitleTapRef = useRef<number>(0);
 
   const uiCopy = HUB_UI_COPY[lang];
@@ -143,18 +139,6 @@ export default function App() {
       <AdminPanelModal
         isOpen={isAdminOpen}
         onClose={() => setIsAdminOpen(false)}
-        onOpenBrandGuide={() => setIsBrandGuideOpen(true)}
-        onOpenYoutubeStudio={() => setIsYoutubeStudioOpen(true)}
-      />
-
-      <BrandGuideModal
-        isOpen={isBrandGuideOpen}
-        onClose={() => setIsBrandGuideOpen(false)}
-      />
-
-      <YouTubeStudioModal
-        isOpen={isYoutubeStudioOpen}
-        onClose={() => setIsYoutubeStudioOpen(false)}
       />
     </MotionConfig>
   );

@@ -46,7 +46,7 @@ const SERVICE_ITEMS: ServiceItem[] = [
   {
     name: '해볼수학',
     tag: '수학 학습',
-    desc: '잊어도 괜찮아, 매일 다시 만나니까',
+    desc: '잊을 틈 없는 누적연산',
     tint: '#ECFDF5',
     border: '#D1FAE5',
     tagColor: '#059669',

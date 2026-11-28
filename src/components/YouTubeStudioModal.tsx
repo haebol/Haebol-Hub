@@ -33,6 +33,7 @@ import {
 interface YouTubeStudioModalProps {
   isOpen: boolean;
   onClose: () => void;
+  embedded?: boolean;
 }
 
 type StudioTabId = 'banner' | 'profile' | 'copy' | 'thumbnail' | 'checklist';
@@ -154,7 +155,7 @@ const THUMBNAIL_PRESETS: { label: string; config: ThumbnailConfig }[] = [
     label: '해볼수학 연산',
     config: {
       seriesTag: '해볼수학 기초연산',
-      headline: '잊어도 괜찮아!\n매일 5분 누적연산',
+      headline: '잊을 틈 없는\n매일 5분 누적연산',
       subline: '기초학력 탄탄하게 잡는 하루 루틴',
       theme: 'mint',
       mascot: 'manduWhite',
@@ -185,7 +186,11 @@ const THUMBNAIL_PRESETS: { label: string; config: ThumbnailConfig }[] = [
   },
 ];
 
-export function YouTubeStudioModal({ isOpen, onClose }: YouTubeStudioModalProps) {
+export function YouTubeStudioModal({
+  isOpen,
+  onClose,
+  embedded = false,
+}: YouTubeStudioModalProps) {
   const [activeTab, setActiveTab] = useState<StudioTabId>('banner');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -312,7 +317,7 @@ export function YouTubeStudioModal({ isOpen, onClose }: YouTubeStudioModalProps)
 
 ✨ 이런 콘텐츠를 함께해요
 • 해볼한국어 — 다국어로 배우는 쉬운 한글 & 필수 교실 한국어
-• 해볼수학 — 잊어도 괜찮아, 매일 다시 만나는 기초 누적연산
+• 해볼수학 — 잊을 틈 없는 누적연산
 • J-man한글 — 캐릭터와 함께하는 한글 학습 시뮬레이션
 • J-man수학 — 카드로 모으는 재미있는 수학 개념 포카
 
@@ -438,51 +443,32 @@ ${schedule}
   );
   const completedCount = Object.values(checkedIds).filter(Boolean).length;
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label="HAEBOL 유튜브 개설 스튜디오"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-[3px] sm:p-6"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: 6 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="flex h-[90vh] w-full max-w-[1060px] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FAFC] shadow-[0_28px_72px_-20px_rgba(15,23,42,0.34)]"
+  const studioContent = (
+    <>
+      {!embedded && (
+        <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-3.5 sm:px-6">
+          <div className="min-w-0">
+            <h2 className="truncate text-[16px] font-bold tracking-[-0.02em] text-slate-900 sm:text-[17px]">
+              HAEBOL 유튜브 개설 스튜디오
+            </h2>
+            <p className="mt-0.5 hidden text-[12.5px] text-slate-500 sm:block">
+              상단 배너 · 프로필 · 워터마크 · 소개글 · 첫 썸네일 · 체크리스트까지 한 번에 준비
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="스튜디오 닫기"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 cursor-pointer"
           >
-            {/* Studio Header */}
-            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-slate-200/80 bg-white px-5 py-3.5 sm:px-6">
-              <div className="min-w-0">
-                <h2 className="truncate text-[16px] font-bold tracking-[-0.02em] text-slate-900 sm:text-[17px]">
-                  HAEBOL 유튜브 개설 스튜디오
-                </h2>
-                <p className="mt-0.5 hidden text-[12.5px] text-slate-500 sm:block">
-                  상단 배너 · 프로필 · 워터마크 · 소개글 · 첫 썸네일 · 체크리스트까지 한 번에 준비
-                </p>
-              </div>
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="스튜디오 닫기"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 cursor-pointer"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-
-            {/* Studio Segmented Tabs */}
-            <div className="shrink-0 overflow-x-auto border-b border-slate-200/80 bg-white px-4 py-2.5 sm:px-6">
+      {/* Studio Segmented Tabs */}
+      <div className="shrink-0 overflow-x-auto border-b border-slate-200/80 bg-white px-4 py-2.5 sm:px-6">
               <div
                 role="tablist"
                 aria-label="유튜브 개설 도구 탭"
@@ -1388,6 +1374,41 @@ ${schedule}
                 </div>
               )}
             </div>
+    </>
+  );
+
+  if (embedded) {
+    if (!isOpen) return null;
+    return (
+      <div className="flex h-full min-h-0 flex-1 flex-col bg-[#F8FAFC]">
+        {studioContent}
+      </div>
+    );
+  }
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="HAEBOL 유튜브 개설 스튜디오"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.18 }}
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 backdrop-blur-[3px] sm:p-6"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.98, y: 6 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="flex h-[90dvh] w-full max-w-[1060px] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-[#F8FAFC] shadow-[0_28px_72px_-20px_rgba(15,23,42,0.34)]"
+          >
+            {studioContent}
           </motion.div>
         </motion.div>
       )}
