@@ -72,6 +72,52 @@ function CircularFlag({ code }: { code: HubLang }) {
           <circle cx="11" cy="12" r="5.3" fill="#F42A41" />
         </svg>
       );
+    case 'zh':
+      return (
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 rounded-full ring-1 ring-black/8" aria-hidden="true">
+          <rect width="24" height="24" fill="#DE2910" />
+          {/* Main yellow star */}
+          <path
+            d="M7.6 5.4L8.4 7.7L10.8 7.75L8.9 9.2L9.6 11.5L7.6 10.1L5.6 11.5L6.3 9.2L4.4 7.75L6.8 7.7L7.6 5.4Z"
+            fill="#FFDE00"
+          />
+          {/* Four small arc stars */}
+          <circle cx="12.6" cy="5.5" r="0.95" fill="#FFDE00" />
+          <circle cx="14.3" cy="7.6" r="0.95" fill="#FFDE00" />
+          <circle cx="14.3" cy="10.4" r="0.95" fill="#FFDE00" />
+          <circle cx="12.6" cy="12.5" r="0.95" fill="#FFDE00" />
+        </svg>
+      );
+    case 'ru':
+      return (
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 rounded-full ring-1 ring-slate-200/90" aria-hidden="true">
+          <rect width="24" height="8" y="0" fill="#FFFFFF" />
+          <rect width="24" height="8" y="8" fill="#0039A6" />
+          <rect width="24" height="8" y="16" fill="#D52B1E" />
+        </svg>
+      );
+    case 'ja':
+      return (
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 rounded-full ring-1 ring-slate-200/90" aria-hidden="true">
+          <rect width="24" height="24" fill="#FFFFFF" />
+          <circle cx="12" cy="12" r="5.4" fill="#BC002D" />
+        </svg>
+      );
+    case 'mn':
+      return (
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 rounded-full ring-1 ring-black/8" aria-hidden="true">
+          <rect width="8" height="24" x="0" fill="#DA2032" />
+          <rect width="8" height="24" x="8" fill="#0066B3" />
+          <rect width="8" height="24" x="16" fill="#DA2032" />
+          {/* Minimalist Soyombo emblem */}
+          <g fill="#FFD900">
+            <circle cx="4.5" cy="8.2" r="1.15" />
+            <rect x="3.5" y="10.1" width="2" height="5.2" rx="0.6" />
+            <rect x="2.5" y="10.5" width="0.7" height="4.4" rx="0.3" />
+            <rect x="5.8" y="10.5" width="0.7" height="4.4" rx="0.3" />
+          </g>
+        </svg>
+      );
   }
 }
 
@@ -133,7 +179,7 @@ export function LanguageSwitcher({ lang, onChange }: LanguageSwitcherProps) {
         />
       </button>
 
-      {/* Clean, refined mini dropdown menu (desktop & mobile friendly) */}
+      {/* Clean, compact 2-column dropdown for all 8 languages (desktop & mobile friendly) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -143,9 +189,9 @@ export function LanguageSwitcher({ lang, onChange }: LanguageSwitcherProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.96 }}
             transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute right-0 mt-2 w-[156px] origin-top-right rounded-2xl border border-slate-200/90 bg-white/98 p-1.5 shadow-[0_16px_38px_-12px_rgba(15,23,42,0.16)] backdrop-blur-md sm:w-[164px]"
+            className="absolute right-0 mt-2 w-[268px] origin-top-right rounded-2xl border border-slate-200/90 bg-white/98 p-1.5 shadow-[0_16px_38px_-12px_rgba(15,23,42,0.16)] backdrop-blur-md sm:w-[296px]"
           >
-            <div className="flex flex-col gap-0.5">
+            <div className="grid grid-cols-2 gap-1">
               {HUB_LANGUAGES.map((item) => {
                 const selected = item.code === lang;
                 return (
@@ -159,15 +205,15 @@ export function LanguageSwitcher({ lang, onChange }: LanguageSwitcherProps) {
                       setIsOpen(false);
                     }}
                     className={[
-                      'flex h-9 w-full items-center justify-between gap-2 rounded-xl px-2.5 text-left transition-colors duration-120 whitespace-nowrap cursor-pointer',
+                      'flex h-9 w-full items-center justify-between gap-1.5 rounded-xl px-2.5 text-left transition-colors duration-120 whitespace-nowrap cursor-pointer',
                       selected
-                        ? 'bg-slate-100/90 text-slate-950 font-semibold'
+                        ? 'bg-slate-100/95 text-slate-950 font-semibold'
                         : 'text-slate-600 font-medium hover:bg-slate-50 hover:text-slate-900',
                     ].join(' ')}
                   >
-                    <span className="flex items-center gap-2.5 min-w-0">
+                    <span className="flex items-center gap-2 min-w-0">
                       <CircularFlag code={item.code} />
-                      <span className="truncate text-[13px] tracking-[-0.01em]">
+                      <span className="truncate text-[12.5px] tracking-[-0.01em] sm:text-[13px]">
                         {item.nativeLabel}
                       </span>
                     </span>

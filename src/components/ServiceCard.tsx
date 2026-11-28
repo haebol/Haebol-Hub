@@ -56,6 +56,7 @@ export function ServiceCard({ service, lang }: ServiceCardProps) {
   const { title, description } = service.localized[lang];
   const uiCopy = HUB_UI_COPY[lang];
   const targetHref = buildSubdomainUrl(service.href, lang);
+  const isCompactScript = lang === 'ko' || lang === 'zh' || lang === 'ja';
 
   return (
     <a
@@ -64,7 +65,7 @@ export function ServiceCard({ service, lang }: ServiceCardProps) {
       rel="noopener noreferrer"
       aria-label={`${title} — ${description} (${uiCopy.opensInNewTabSuffix})`}
       className={[
-        'group relative flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-3.5 sm:p-5',
+        'group relative flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/85 bg-white px-3 py-3.5 sm:p-5',
         'transition-[transform,box-shadow,border-color,background-color] duration-200 ease-out',
         'hover:-translate-y-1 hover:shadow-[0_14px_30px_-14px_rgba(15,23,42,0.12)]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 focus-visible:ring-offset-2',
@@ -96,10 +97,17 @@ export function ServiceCard({ service, lang }: ServiceCardProps) {
         </div>
       </div>
 
-      {/* Text block (single-line mobile-safe sizing to prevent awkward line wraps in 2-col layout) */}
+      {/* Text block (single-line mobile-safe sizing across all 8 scripts) */}
       <div className="mt-2.5 min-w-0 sm:mt-3.5">
         <div className="flex items-center justify-between gap-1">
-          <h2 className="truncate whitespace-nowrap text-[14.5px] font-bold tracking-[-0.03em] text-slate-900 sm:text-[19px] sm:tracking-[-0.02em]">
+          <h2
+            className={[
+              'truncate whitespace-nowrap font-bold text-slate-900',
+              isCompactScript
+                ? 'text-[14.5px] tracking-[-0.03em] sm:text-[19px] sm:tracking-[-0.02em]'
+                : 'text-[12.5px] tracking-[-0.035em] sm:text-[18.5px] sm:tracking-[-0.02em]',
+            ].join(' ')}
+          >
             {title}
           </h2>
           {service.comingSoon && (
@@ -113,7 +121,14 @@ export function ServiceCard({ service, lang }: ServiceCardProps) {
             />
           )}
         </div>
-        <p className="mt-1 truncate whitespace-nowrap text-[11.5px] leading-snug font-normal tracking-[-0.02em] text-slate-500 sm:text-[14.5px] sm:tracking-[-0.01em]">
+        <p
+          className={[
+            'mt-1 truncate whitespace-nowrap leading-snug font-normal text-slate-500',
+            isCompactScript
+              ? 'text-[11.5px] tracking-[-0.02em] sm:text-[14.5px] sm:tracking-[-0.01em]'
+              : 'text-[10.5px] tracking-[-0.025em] sm:text-[14px] sm:tracking-[-0.01em]',
+          ].join(' ')}
+        >
           {description}
         </p>
       </div>

@@ -1,4 +1,4 @@
-export type HubLang = 'ko' | 'en' | 'vi' | 'bn';
+export type HubLang = 'ko' | 'en' | 'vi' | 'bn' | 'zh' | 'ru' | 'ja' | 'mn';
 
 export const HUB_LANG_STORAGE_KEY = 'haebol_hub_lang_v1';
 export const HUB_LANG_COOKIE_NAME = 'haebol_lang';
@@ -14,11 +14,17 @@ export const HUB_LANGUAGES: LanguageOption[] = [
   { code: 'en', nativeLabel: 'English', shortCode: 'EN' },
   { code: 'vi', nativeLabel: 'Tiếng Việt', shortCode: 'VI' },
   { code: 'bn', nativeLabel: 'বাংলা', shortCode: 'BN' },
+  { code: 'zh', nativeLabel: '中文', shortCode: 'ZH' },
+  { code: 'ru', nativeLabel: 'Русский', shortCode: 'RU' },
+  { code: 'ja', nativeLabel: '日本語', shortCode: 'JA' },
+  { code: 'mn', nativeLabel: 'Монгол', shortCode: 'MN' },
 ];
 
 export interface HubUiCopy {
   pageTitle: string;
-  tagline: string;
+  taglineBefore: string;
+  taglineHighlight: string;
+  taglineAfter: string;
   servicesAria: string;
   channelsAria: string;
   youtubeLabel: string;
@@ -31,7 +37,9 @@ export interface HubUiCopy {
 export const HUB_UI_COPY: Record<HubLang, HubUiCopy> = {
   ko: {
     pageTitle: 'HAEBOL — 교육 콘텐츠 허브',
-    tagline: '배우고, 만들고, 성장하는 교육 콘텐츠',
+    taglineBefore: '오늘은 뭘 ',
+    taglineHighlight: '해볼',
+    taglineAfter: '까',
     servicesAria: '해볼 교육 서비스 목록',
     channelsAria: '해볼 채널 바로가기',
     youtubeLabel: '해볼 유튜브',
@@ -42,7 +50,9 @@ export const HUB_UI_COPY: Record<HubLang, HubUiCopy> = {
   },
   en: {
     pageTitle: 'HAEBOL — Education Content Hub',
-    tagline: 'Educational content to learn, create, and grow',
+    taglineBefore: 'What shall we ',
+    taglineHighlight: 'try',
+    taglineAfter: ' today?',
     servicesAria: 'HAEBOL Education Services',
     channelsAria: 'HAEBOL Channels',
     youtubeLabel: 'HAEBOL YouTube',
@@ -53,7 +63,9 @@ export const HUB_UI_COPY: Record<HubLang, HubUiCopy> = {
   },
   vi: {
     pageTitle: 'HAEBOL — Trung tâm Giáo dục',
-    tagline: 'Nội dung giáo dục để học, tạo và phát triển',
+    taglineBefore: 'Hôm nay mình cùng ',
+    taglineHighlight: 'thử',
+    taglineAfter: ' gì nào?',
     servicesAria: 'Danh sách dịch vụ giáo dục HAEBOL',
     channelsAria: 'Kênh chính thức HAEBOL',
     youtubeLabel: 'YouTube HAEBOL',
@@ -64,7 +76,9 @@ export const HUB_UI_COPY: Record<HubLang, HubUiCopy> = {
   },
   bn: {
     pageTitle: 'HAEBOL — শিক্ষা কনটেন্ট হাব',
-    tagline: 'শেখা, তৈরি করা ও বেড়ে ওঠার শিক্ষা কনটেন্ট',
+    taglineBefore: 'আজ নতুন কী ',
+    taglineHighlight: 'করা যাক',
+    taglineAfter: '?',
     servicesAria: 'HAEBOL শিক্ষা সেবাসমূহ',
     channelsAria: 'HAEBOL চ্যানেলসমূহ',
     youtubeLabel: 'HAEBOL ইউটিউব',
@@ -72,6 +86,58 @@ export const HUB_UI_COPY: Record<HubLang, HubUiCopy> = {
     languageMenuAria: 'ভাষা নির্বাচন করুন',
     opensInNewTabSuffix: 'নতুন ট্যাবে খুলবে',
     comingSoonLabel: 'শীঘ্রই আসছে',
+  },
+  zh: {
+    pageTitle: 'HAEBOL — 教育内容中心',
+    taglineBefore: '今天来',
+    taglineHighlight: '试试',
+    taglineAfter: '什么呢？',
+    servicesAria: 'HAEBOL 教育服务列表',
+    channelsAria: 'HAEBOL 官方频道',
+    youtubeLabel: 'HAEBOL YouTube',
+    blogLabel: 'HAEBOL 博客',
+    languageMenuAria: '选择语言',
+    opensInNewTabSuffix: '在新标签页中打开',
+    comingSoonLabel: '即将上线',
+  },
+  ru: {
+    pageTitle: 'HAEBOL — Образовательный хаб',
+    taglineBefore: 'Что ',
+    taglineHighlight: 'попробуем',
+    taglineAfter: ' сегодня?',
+    servicesAria: 'Образовательные сервисы HAEBOL',
+    channelsAria: 'Официальные каналы HAEBOL',
+    youtubeLabel: 'HAEBOL YouTube',
+    blogLabel: 'Блог HAEBOL',
+    languageMenuAria: 'Выбрать язык',
+    opensInNewTabSuffix: 'откроется в новой вкладке',
+    comingSoonLabel: 'Скоро',
+  },
+  ja: {
+    pageTitle: 'HAEBOL — 教育コンテンツハブ',
+    taglineBefore: '今日は何を',
+    taglineHighlight: 'やってみよう',
+    taglineAfter: '？',
+    servicesAria: 'HAEBOL 教育サービス一覧',
+    channelsAria: 'HAEBOL 公式チャンネル',
+    youtubeLabel: 'HAEBOL YouTube',
+    blogLabel: 'HAEBOL ブログ',
+    languageMenuAria: '言語を選択',
+    opensInNewTabSuffix: '新しいタブで開く',
+    comingSoonLabel: '準備中',
+  },
+  mn: {
+    pageTitle: 'HAEBOL — Боловсролын төв',
+    taglineBefore: 'Өнөөдөр юу ',
+    taglineHighlight: 'хийж үзэх',
+    taglineAfter: ' вэ?',
+    servicesAria: 'HAEBOL боловсролын үйлчилгээнүүд',
+    channelsAria: 'HAEBOL албан ёсны сувгууд',
+    youtubeLabel: 'HAEBOL YouTube',
+    blogLabel: 'HAEBOL Блог',
+    languageMenuAria: 'Хэл сонгох',
+    opensInNewTabSuffix: 'шинэ цонхонд нээгдэнэ',
+    comingSoonLabel: 'Удахгүй',
   },
 };
 
@@ -81,6 +147,10 @@ function normalizeLang(raw: string | null | undefined): HubLang | null {
   if (code.startsWith('ko')) return 'ko';
   if (code.startsWith('vi')) return 'vi';
   if (code.startsWith('bn')) return 'bn';
+  if (code.startsWith('zh')) return 'zh';
+  if (code.startsWith('ru')) return 'ru';
+  if (code.startsWith('ja')) return 'ja';
+  if (code.startsWith('mn')) return 'mn';
   if (code.startsWith('en')) return 'en';
   return null;
 }

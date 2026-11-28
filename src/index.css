@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", "Pretendard Variable", "Pretendard", "Noto Sans KR", "Noto Sans Bengali", sans-serif;
-  --font-sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Noto Sans Bengali", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Pretendard Variable", "Pretendard", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans Bengali", sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans Bengali", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 @layer base {

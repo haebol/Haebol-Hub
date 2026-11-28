@@ -54,22 +54,22 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-[#F5F7FA] px-3 py-4 text-slate-900 sm:px-6 sm:py-8">
-        {/* Subtle pastel ambient washes on the light-gray canvas */}
+      <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-white px-0 py-0 text-slate-900 sm:bg-[#F5F7FA] sm:px-6 sm:py-8">
+        {/* Subtle pastel ambient washes on desktop/tablet canvas */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 overflow-hidden"
+          className="pointer-events-none fixed inset-0 hidden overflow-hidden sm:block"
         >
           <div className="absolute -top-32 left-1/4 h-[380px] w-[380px] -translate-x-1/2 rounded-full bg-[#DCEEFF]/45 blur-3xl" />
           <div className="absolute -bottom-32 right-1/4 h-[360px] w-[360px] translate-x-1/2 rounded-full bg-[#EDE7FF]/40 blur-3xl" />
         </div>
 
-        {/* Main Centered Hub Card */}
+        {/* Main Hub Container (edge-to-edge on mobile, centered card on sm+) */}
         <motion.main
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-full max-w-[820px] rounded-[24px] border border-slate-200/80 bg-white px-4 py-6 shadow-[0_18px_48px_-24px_rgba(15,23,42,0.08)] sm:rounded-[28px] sm:px-10 sm:py-9"
+          className="relative z-10 w-full bg-white px-3 py-6 sm:max-w-[820px] sm:rounded-[28px] sm:border sm:border-slate-200/80 sm:px-10 sm:py-9 sm:shadow-[0_18px_48px_-24px_rgba(15,23,42,0.08)]"
         >
           {/* Top Brand Header with Right-Aligned Globe Language Dropdown */}
           <header className="relative text-center">
@@ -82,17 +82,21 @@ export default function App() {
             >
               HAEBOL
             </h1>
-            <p className="mt-1.5 text-[13.5px] font-normal tracking-[-0.01em] text-slate-500 sm:text-[15px]">
-              {uiCopy.tagline}
+            <p className="mt-2.5 text-[14px] leading-relaxed font-normal tracking-[-0.01em] text-slate-500 sm:mt-3 sm:text-[15.5px]">
+              {uiCopy.taglineBefore}
+              <span className="font-medium text-[#E4BD4C]">
+                {uiCopy.taglineHighlight}
+              </span>
+              {uiCopy.taglineAfter}
             </p>
           </header>
 
           {/* Center 2x2 Service Card Grid (2-column on both mobile & PC) */}
           <section
             aria-label={uiCopy.servicesAria}
-            className="mt-5 sm:mt-7"
+            className="mt-8 sm:mt-10"
           >
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+            <div className="grid grid-cols-2 gap-x-2.5 gap-y-4 sm:gap-x-4 sm:gap-y-6">
               {HAEBOL_SERVICES.map((service) => (
                 <ServiceCard key={service.id} service={service} lang={lang} />
               ))}
@@ -100,18 +104,18 @@ export default function App() {
           </section>
 
           {/* Bottom Divider & Footer */}
-          <footer className="mt-6 border-t border-slate-200/80 pt-5 text-center sm:mt-7 sm:pt-6">
+          <footer className="mt-7 border-t border-slate-200/80 pt-5 text-center sm:mt-8 sm:pt-6">
             <nav
               aria-label={uiCopy.channelsAria}
-              className="flex items-center justify-center gap-x-3 text-[14px] font-medium text-slate-800 sm:gap-x-5 sm:text-[15px]"
+              className="flex items-center justify-center gap-x-3 text-[13.5px] font-medium text-slate-600 sm:gap-x-5 sm:text-[14.5px]"
             >
               <a
                 href={YOUTUBE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2 py-1 text-slate-800 transition-colors duration-150 hover:bg-rose-50/70 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 whitespace-nowrap shrink-0 sm:gap-2 sm:px-2.5"
+                className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2 py-1 text-slate-600 transition-colors duration-150 hover:bg-slate-100/80 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 whitespace-nowrap shrink-0 sm:gap-2 sm:px-2.5"
               >
-                <YoutubeBrandIcon className="h-[19px] w-[19px] text-[#FF0000] transition-opacity duration-150 group-hover:opacity-85" />
+                <YoutubeBrandIcon className="h-[18px] w-[18px] text-slate-400 transition-colors duration-150 group-hover:text-slate-600" />
                 <span>{uiCopy.youtubeLabel}</span>
               </a>
 
@@ -126,9 +130,9 @@ export default function App() {
                 href={NAVER_BLOG_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2 py-1 text-slate-800 transition-colors duration-150 hover:bg-emerald-50/70 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 whitespace-nowrap shrink-0 sm:gap-2 sm:px-2.5"
+                className="group inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2 py-1 text-slate-600 transition-colors duration-150 hover:bg-slate-100/80 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/20 whitespace-nowrap shrink-0 sm:gap-2 sm:px-2.5"
               >
-                <NaverBlogBrandIcon className="h-[19px] w-[19px] text-[#03C75A] transition-opacity duration-150 group-hover:opacity-85" />
+                <NaverBlogBrandIcon className="h-[18px] w-[18px] text-slate-400 transition-colors duration-150 group-hover:text-slate-600" />
                 <span>{uiCopy.blogLabel}</span>
               </a>
             </nav>
