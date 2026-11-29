@@ -1,4 +1,4 @@
-import { Download, Moon } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { downloadCanvasAsPng } from '../utils/canvasCharacters';
 import { renderBrandPosterToCanvas } from '../utils/generateBrandPosterImage';
 import { HaebolManduWarm, JollaManPink } from './HaebolCharacters';
@@ -13,53 +13,46 @@ interface BrandServiceEntry {
 
 const BRAND_SERVICES: BrandServiceEntry[] = [
   {
-    name: 'HAEBOL',
-    tag: '통합 허브',
-    desc: '다양한 교육 서비스와 콘텐츠를 연결하는 통합 허브',
-    cardClass: 'border-slate-200/90 bg-slate-50/70',
-    tagClass: 'text-slate-600',
-  },
-  {
     name: '해볼한국어',
     tag: '한국어 학습',
     desc: '다국어로 배우는 쉬운 한국어',
-    cardClass: 'border-blue-100 bg-blue-50/50',
-    tagClass: 'text-blue-600',
+    cardClass: 'border-[#CBEAE3] bg-[#EFF8F6]',
+    tagClass: 'text-[#3E8E7E]',
   },
   {
     name: '해볼수학',
     tag: '수학 학습',
     desc: '잊을 틈 없는 누적연산',
-    cardClass: 'border-emerald-100 bg-emerald-50/50',
-    tagClass: 'text-emerald-600',
+    cardClass: 'border-[#D0DCEB] bg-[#EFF4FA]',
+    tagClass: 'text-[#132B4F]',
   },
   {
     name: 'J-man한글',
     tag: '한글 콘텐츠',
     desc: '한글 학습 시뮬레이션',
-    cardClass: 'border-orange-100 bg-orange-50/50',
-    tagClass: 'text-orange-600',
+    cardClass: 'border-[#FECDD3] bg-[#FFF5F6]',
+    tagClass: 'text-[#DC2626]',
   },
   {
     name: 'J-man수학',
     tag: '수학 포카',
     desc: '수학 포카, 어디까지 모아봤니?',
-    cardClass: 'border-violet-100 bg-violet-50/50',
-    tagClass: 'text-violet-600',
+    cardClass: 'border-[#DDD6FE] bg-[#F5F3FF]',
+    tagClass: 'text-[#7C3AED]',
   },
   {
     name: '해볼클래스',
     tag: '유튜브',
     desc: '한글부터 수학까지, 재미있게 배우는 교육 콘텐츠',
-    cardClass: 'border-rose-100 bg-rose-50/50',
-    tagClass: 'text-rose-600',
+    cardClass: 'border-[#E2E8F0] bg-[#F8FAFC]',
+    tagClass: 'text-[#475569]',
   },
   {
     name: '해볼의 기록생활',
     tag: '블로그',
     desc: '배우고, 기록하고, 만들어나가는 일상',
-    cardClass: 'border-green-100 bg-green-50/50',
-    tagClass: 'text-green-600',
+    cardClass: 'border-[#EAE0CC] bg-[#FAF6EE]',
+    tagClass: 'text-[#8C6D46]',
   },
 ];
 
@@ -74,39 +67,33 @@ const BRAND_DOMAINS = [
 const BRAND_ROLES = [
   {
     title: '해볼',
-    text: '해볼은 체계적인 학습 시스템과 교육자료를 만든다.',
+    text: '해볼은 체계적인 학습 시스템과 교육자료를 만듭니다.',
   },
   {
     title: 'J-man',
-    text: 'J-man은 캐릭터를 중심으로 재미있는 학습 콘텐츠를 선보인다.',
+    text: 'J-man은 캐릭터를 중심으로 재미있는 학습 콘텐츠를 선보입니다.',
   },
   {
-    title: '해볼 유튜브',
-    text: '해볼 유튜브는 해볼과 J-man의 교육 콘텐츠를 영상으로 확장한다.',
+    title: '해볼클래스',
+    text: '해볼클래스는 해볼과 J-man의 교육 콘텐츠를 영상으로 확장합니다.',
   },
   {
     title: '해볼의 기록생활',
-    text: '해볼의 기록생활은 콘텐츠 제작 과정과 교육 경험을 기록하고 축적하는 공간이다.',
+    text: '해볼의 기록생활은 콘텐츠 제작 과정과 교육 경험을 기록하고 축적하는 공간입니다.',
   },
 ];
 
 const ORIGIN_PARAGRAPHS = [
-  '한국어를 갑자기 배우게 된 외국인 및 다문화 학습자를 위한 자료를 만들기 시작.',
-  '한글, 필수 교실 한국어 나아가 한국어로 교과학습을 해야 하는 학생을 위한 자료를 만들기 시작했다.',
-  '기초학력 및 협력강사, 초등 한국어 강사의 경험을 살려, 현장 밀착형 쉽고 재미있는 교육자료를 만들어가는 중이다.',
+  '한국어를 갑자기 배우게 된 외국인 및 다문화 학습자를 위한 자료를 만들기 시작했습니다.',
+  '한글과 필수 교실 한국어, 나아가 한국어로 교과학습을 해야 하는 학생을 위한 자료를 만들기 시작했습니다.',
+  '기초학력 및 협력강사, 초등 한국어 강사의 경험을 살려 현장 밀착형 쉽고 재미있는 교육자료를 만들어가고 있습니다.',
 ];
 
 function SectionTitle({ title }: { title: string }) {
   return (
-    <div className="mb-3.5 flex items-center gap-2">
-      <Moon
-        className="h-4 w-4 shrink-0 fill-amber-400 text-amber-400"
-        aria-hidden="true"
-      />
-      <h2 className="text-[16px] font-bold tracking-[-0.02em] text-slate-900 sm:text-[17px]">
-        {title}
-      </h2>
-    </div>
+    <h2 className="mb-3.5 text-[16px] font-bold tracking-[-0.02em] text-slate-900 sm:text-[17px]">
+      {title}
+    </h2>
   );
 }
 
@@ -138,7 +125,7 @@ export function BrandPosterView() {
       <article className="rounded-3xl border border-slate-200/85 bg-white p-5 shadow-[0_14px_40px_-20px_rgba(15,23,42,0.1)] sm:p-9">
         {/* Header Banner */}
         <header className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200/75 bg-[#FAFBFD] px-4 py-5 sm:px-8 sm:py-6">
-          <HaebolManduWarm className="h-12 w-auto shrink-0 sm:h-16" />
+          <HaebolManduWarm className="h-9 w-auto shrink-0 sm:h-12" />
 
           <div className="min-w-0 text-center">
             <h1 className="font-display text-[26px] font-extrabold tracking-[0.06em] text-slate-950 sm:text-[34px]">

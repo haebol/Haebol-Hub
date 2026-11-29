@@ -158,7 +158,7 @@ export const HAEBOL_ROLES: BrandRole[] = [
   {
     index: '01',
     name: '해볼',
-    role: '체계적인 학습 시스템과 교육자료를 만든다.',
+    role: '체계적인 학습 시스템과 교육자료를 만듭니다.',
     accentColor: '#2563EB',
     accentClass: 'text-[#2563EB]',
     bgTint: '#EFF6FF',
@@ -166,7 +166,7 @@ export const HAEBOL_ROLES: BrandRole[] = [
   {
     index: '02',
     name: 'J-man',
-    role: '캐릭터를 중심으로 재미있는 학습 콘텐츠를 선보인다.',
+    role: '캐릭터를 중심으로 재미있는 학습 콘텐츠를 선보입니다.',
     accentColor: '#EA580C',
     accentClass: 'text-[#EA580C]',
     bgTint: '#FFF7ED',
@@ -174,7 +174,7 @@ export const HAEBOL_ROLES: BrandRole[] = [
   {
     index: '03',
     name: '해볼클래스',
-    role: '해볼과 J-man의 교육 콘텐츠를 영상으로 확장한다.',
+    role: '해볼과 J-man의 교육 콘텐츠를 영상으로 확장합니다.',
     accentColor: '#E11D48',
     accentClass: 'text-[#E11D48]',
     bgTint: '#FFF1F2',
@@ -182,7 +182,7 @@ export const HAEBOL_ROLES: BrandRole[] = [
   {
     index: '04',
     name: '해볼의 기록생활',
-    role: '콘텐츠 제작 과정과 교육 경험을 기록하고 축적하는 공간이다.',
+    role: '콘텐츠 제작 과정과 교육 경험을 기록하고 축적하는 공간입니다.',
     accentColor: '#059669',
     accentClass: 'text-[#059669]',
     bgTint: '#ECFDF5',
