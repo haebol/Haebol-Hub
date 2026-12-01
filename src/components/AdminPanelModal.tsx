@@ -1,14 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  FileText,
-  KeyRound,
-  Lock,
-  Moon,
-  Play,
-  RotateCcw,
-  X,
-} from 'lucide-react';
+import { AlertCircle, FileText, Lock, Moon, Play, RefreshCw, X } from 'lucide-react';
 import { BrandPosterView } from './BrandPosterView';
 import { SiteRegistryTab } from './SiteRegistryTab';
 import { YouTubeStudioModal } from './YouTubeStudioModal';
@@ -18,46 +10,89 @@ interface AdminPanelModalProps {
   onClose: () => void;
 }
 
-type AdminWorkspaceTab = 'poster' | 'registry' | 'youtube' | 'security';
+type AdminWorkspaceTab = 'poster' | 'registry' | 'youtube';
 
-const PASSCODE_STORAGE_KEY = 'haebol_admin_passcode_v1';
-const ADMIN_UNLOCKED_STORAGE_KEY = 'haebol_admin_unlocked_v1';
-const DEFAULT_PASSCODE = 'haebol';
-
-function getStoredUnlockState(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    return window.localStorage.getItem(ADMIN_UNLOCKED_STORAGE_KEY) === '1';
-  } catch {
-    return false;
-  }
+interface AdminAuthStatusResponse {
+  configured: boolean;
+  envManaged: boolean;
+  cfManagedNotice: boolean;
+  authenticated: boolean;
 }
 
-function getStoredPasscode(): string {
-  if (typeof window === 'undefined') return DEFAULT_PASSCODE;
-  try {
-    return window.localStorage.getItem(PASSCODE_STORAGE_KEY) || DEFAULT_PASSCODE;
-  } catch {
-    return DEFAULT_PASSCODE;
-  }
-}
+const LEGACY_ADMIN_STORAGE_KEYS = [
+  'haebol_admin_passcode_v1',
+  'haebol_admin_unlocked_v1',
+];
 
 export function AdminPanelModal({ isOpen, onClose }: AdminPanelModalProps) {
-  const [isUnlocked, setIsUnlocked] = useState<boolean>(() => getStoredUnlockState());
+  const [adminToken, setAdminToken] = useState<string | null>(null);
+  const adminTokenRef = useRef<string | null>(null);
+  const [isUnlocked, setIsUnlocked] = useState(false);
   const [activeTab, setActiveTab] = useState<AdminWorkspaceTab>('poster');
   const [inputCode, setInputCode] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
-  const [newCode, setNewCode] = useState('');
-  const [confirmCode, setConfirmCode] = useState('');
-  const [noticeMsg, setNoticeMsg] = useState('');
+  const [isCheckingStatus, setIsCheckingStatus] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [cfManagedNotice, setCfManagedNotice] = useState(false);
+
+  const updateAdminToken = useCallback((token: string | null) => {
+    adminTokenRef.current = token;
+    setAdminToken(token);
+  }, []);
+
+  // Sweep legacy localStorage admin keys so no stale client-side auth flags remain.
+  useEffect(() => {
+    try {
+      LEGACY_ADMIN_STORAGE_KEYS.forEach((key) => {
+        window.localStorage.removeItem(key);
+      });
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, []);
+
+  const checkAuthStatus = useCallback(
+    async (tokenOverride?: string | null) => {
+      const tokenToSend =
+        tokenOverride !== undefined ? tokenOverride : adminTokenRef.current;
+      setIsCheckingStatus(true);
+      setErrorMsg('');
+      try {
+        const headers: Record<string, string> = {};
+        if (tokenToSend) {
+          headers.Authorization = `Bearer ${tokenToSend}`;
+        }
+        const response = await fetch('/api/admin/auth/status', {
+          method: 'GET',
+          headers,
+        });
+        if (!response.ok) {
+          setErrorMsg('인증 상태를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+          return;
+        }
+        const data = (await response.json()) as AdminAuthStatusResponse;
+        setCfManagedNotice(Boolean(data.cfManagedNotice));
+        if (data.authenticated && data.configured) {
+          setIsUnlocked(true);
+        } else {
+          setIsUnlocked(false);
+          if (tokenToSend) {
+            updateAdminToken(null);
+          }
+        }
+      } catch {
+        setErrorMsg('인증 서버와 통신하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      } finally {
+        setIsCheckingStatus(false);
+      }
+    },
+    [updateAdminToken]
+  );
 
   useEffect(() => {
     if (!isOpen) return;
-    setErrorMsg('');
-    setNoticeMsg('');
     setInputCode('');
-    setNewCode('');
-    setConfirmCode('');
+    void checkAuthStatus();
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -72,79 +107,76 @@ export function AdminPanelModal({ isOpen, onClose }: AdminPanelModalProps) {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, checkAuthStatus]);
 
-  const handleUnlock = (event: FormEvent) => {
+  const handleUnlock = async (event: FormEvent) => {
     event.preventDefault();
-    const expected = getStoredPasscode();
-    if (inputCode.trim() === expected) {
-      setIsUnlocked(true);
-      try {
-        window.localStorage.setItem(ADMIN_UNLOCKED_STORAGE_KEY, '1');
-      } catch {
-        // Ignore storage restrictions
-      }
-      setInputCode('');
-      setErrorMsg('');
-    } else {
-      setErrorMsg('비밀번호가 일치하지 않습니다.');
-    }
-  };
-
-  const handleUpdatePasscode = (event: FormEvent) => {
-    event.preventDefault();
-    const cleaned = newCode.trim();
-    if (cleaned.length < 4) {
-      setNoticeMsg('');
-      setErrorMsg('새 비밀번호는 4자 이상 입력해 주세요.');
+    const candidate = inputCode.trim();
+    if (!candidate) {
+      setErrorMsg('비밀번호를 입력해 주세요.');
       return;
     }
-    if (cleaned !== confirmCode.trim()) {
-      setNoticeMsg('');
-      setErrorMsg('새 비밀번호 확인이 일치하지 않습니다.');
-      return;
-    }
-    try {
-      window.localStorage.setItem(PASSCODE_STORAGE_KEY, cleaned);
-      setNewCode('');
-      setConfirmCode('');
-      setErrorMsg('');
-      setNoticeMsg('비밀번호가 저장되었습니다.');
-    } catch {
-      setErrorMsg('브라우저 저장소에 접근할 수 없습니다.');
-    }
-  };
 
-  const handleResetPasscode = () => {
-    try {
-      window.localStorage.removeItem(PASSCODE_STORAGE_KEY);
-      setNewCode('');
-      setConfirmCode('');
-      setErrorMsg('');
-      setNoticeMsg(`초기 비밀번호(${DEFAULT_PASSCODE})로 초기화되었습니다.`);
-    } catch {
-      setErrorMsg('브라우저 저장소에 접근할 수 없습니다.');
-    }
-  };
-
-  const handleLock = () => {
-    setIsUnlocked(false);
-    try {
-      window.localStorage.removeItem(ADMIN_UNLOCKED_STORAGE_KEY);
-    } catch {
-      // Ignore storage restrictions
-    }
-    setNewCode('');
-    setConfirmCode('');
-    setNoticeMsg('');
+    setIsVerifying(true);
     setErrorMsg('');
+    try {
+      const response = await fetch('/api/admin/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passcode: candidate }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        token?: string;
+        error?: string;
+        code?: string;
+      } | null;
+
+      if (response.ok && typeof data?.token === 'string' && data.token.length > 0) {
+        updateAdminToken(data.token);
+        setCfManagedNotice(false);
+        setIsUnlocked(true);
+        setInputCode('');
+        setErrorMsg('');
+        return;
+      }
+
+      if (data?.code === 'CF_ENV_MISSING') {
+        setCfManagedNotice(true);
+        setErrorMsg('');
+        return;
+      }
+
+      setErrorMsg(
+        data?.error || '비밀번호가 일치하지 않습니다.'
+      );
+    } catch {
+      setErrorMsg('인증 서버와 통신하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    } finally {
+      setIsVerifying(false);
+    }
+  };
+
+  const handleLock = async () => {
+    const token = adminTokenRef.current;
+    updateAdminToken(null);
+    setIsUnlocked(false);
+    setInputCode('');
+    setErrorMsg('');
+    try {
+      await fetch('/api/admin/auth/logout', {
+        method: 'POST',
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+    } catch {
+      // Stateless logout; client memory is already cleared
+    }
   };
 
   const navItems: { id: AdminWorkspaceTab; label: string; icon: typeof Moon }[] = [
     { id: 'poster', label: '브랜드 소개', icon: Moon },
     { id: 'registry', label: '웹 기록 · 최종 명세', icon: FileText },
     { id: 'youtube', label: '유튜브 스튜디오', icon: Play },
-    { id: 'security', label: '비밀번호', icon: KeyRound },
   ];
 
   return (
@@ -167,7 +199,7 @@ export function AdminPanelModal({ isOpen, onClose }: AdminPanelModalProps) {
             exit={{ opacity: 0, scale: 0.97, y: 4 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-[380px] overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-[0_24px_64px_-20px_rgba(15,23,42,0.28)]"
+            className="w-full max-w-[400px] overflow-hidden rounded-2xl border border-slate-200/85 bg-white shadow-[0_24px_64px_-20px_rgba(15,23,42,0.28)]"
           >
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
               <div className="flex items-center gap-2">
@@ -186,39 +218,78 @@ export function AdminPanelModal({ isOpen, onClose }: AdminPanelModalProps) {
               </button>
             </div>
 
-            <form onSubmit={handleUnlock} className="flex flex-col gap-3.5 p-5">
-              <div>
-                <label
-                  htmlFor="haebol-admin-password"
-                  className="block text-[13px] font-medium text-slate-600"
-                >
-                  관리자 비밀번호를 입력해 주세요
-                </label>
-                <input
-                  id="haebol-admin-password"
-                  type="password"
-                  autoFocus
-                  value={inputCode}
-                  onChange={(e) => {
-                    setInputCode(e.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
-                  placeholder="비밀번호 입력"
-                  className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-[14px] text-slate-900 focus:border-slate-400 focus:bg-white focus:outline-none"
-                />
+            {isCheckingStatus ? (
+              <div className="flex items-center justify-center px-5 py-8 text-[13px] font-medium text-slate-500">
+                인증 상태를 확인하는 중...
               </div>
+            ) : cfManagedNotice ? (
+              <div className="flex flex-col gap-3.5 p-5">
+                <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/80 p-3.5 text-[13px] leading-relaxed text-amber-950">
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-amber-600"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <p className="font-semibold">
+                      Cloudflare 설정 → 변수 및 비밀에 ADMIN_PASSCODE를 추가해 주세요.
+                    </p>
+                    <p className="mt-1 text-[12px] text-amber-800/90">
+                      환경 변수를 저장하고 배포한 뒤 다시 확인을 눌러 로그인할 수 있습니다.
+                    </p>
+                  </div>
+                </div>
 
-              {errorMsg && (
-                <p className="text-[12.5px] font-medium text-rose-600">{errorMsg}</p>
-              )}
+                {errorMsg && (
+                  <p className="text-[12.5px] font-medium text-rose-600">{errorMsg}</p>
+                )}
 
-              <button
-                type="submit"
-                className="h-10 w-full rounded-xl bg-slate-900 text-[13.5px] font-semibold text-white transition-colors hover:bg-slate-800 cursor-pointer"
-              >
-                열기
-              </button>
-            </form>
+                <button
+                  type="button"
+                  onClick={() => void checkAuthStatus(null)}
+                  className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-xl bg-slate-900 text-[13.5px] font-semibold text-white transition-colors hover:bg-slate-800 cursor-pointer"
+                >
+                  <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>다시 확인</span>
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleUnlock} className="flex flex-col gap-3.5 p-5">
+                <div>
+                  <label
+                    htmlFor="haebol-admin-password"
+                    className="block text-[13px] font-medium text-slate-600"
+                  >
+                    관리자 비밀번호를 입력해 주세요
+                  </label>
+                  <input
+                    id="haebol-admin-password"
+                    type="password"
+                    autoFocus
+                    autoComplete="current-password"
+                    disabled={isVerifying}
+                    value={inputCode}
+                    onChange={(e) => {
+                      setInputCode(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    placeholder="비밀번호 입력"
+                    className="mt-2 w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-[14px] text-slate-900 focus:border-slate-400 focus:bg-white focus:outline-none disabled:opacity-60"
+                  />
+                </div>
+
+                {errorMsg && (
+                  <p className="text-[12.5px] font-medium text-rose-600">{errorMsg}</p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={isVerifying}
+                  className="h-10 w-full rounded-xl bg-slate-900 text-[13.5px] font-semibold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                >
+                  {isVerifying ? '확인 중...' : '열기'}
+                </button>
+              </form>
+            )}
           </motion.div>
         </motion.div>
       )}
@@ -308,72 +379,6 @@ export function AdminPanelModal({ isOpen, onClose }: AdminPanelModalProps) {
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 sm:px-6 sm:py-6">
               {activeTab === 'poster' && <BrandPosterView />}
               {activeTab === 'registry' && <SiteRegistryTab />}
-              {activeTab === 'security' && (
-                <div className="mx-auto w-full max-w-[460px] rounded-2xl border border-slate-200/85 bg-white p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-[14px] font-bold text-slate-900">
-                      <KeyRound className="h-4 w-4 text-slate-500" aria-hidden="true" />
-                      <span>관리자 비밀번호 수정</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleResetPasscode}
-                      className="inline-flex items-center gap-1 text-[12px] font-medium text-slate-400 transition-colors hover:text-slate-700 cursor-pointer"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>기본값 복원</span>
-                    </button>
-                  </div>
-
-                  <p className="mt-1.5 text-[12.5px] text-slate-500">
-                    초기 비밀번호는 <span className="font-mono font-semibold text-slate-700">haebol</span> 입니다. 변경한 비밀번호는 현재 브라우저에 저장됩니다.
-                  </p>
-
-                  <form
-                    onSubmit={handleUpdatePasscode}
-                    className="mt-4 flex flex-col gap-2.5"
-                  >
-                    <input
-                      type="password"
-                      value={newCode}
-                      onChange={(e) => {
-                        setNewCode(e.target.value);
-                        if (errorMsg) setErrorMsg('');
-                        if (noticeMsg) setNoticeMsg('');
-                      }}
-                      placeholder="새 비밀번호 (4자 이상)"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-[13.5px] text-slate-900 focus:border-slate-400 focus:bg-white focus:outline-none"
-                    />
-                    <input
-                      type="password"
-                      value={confirmCode}
-                      onChange={(e) => {
-                        setConfirmCode(e.target.value);
-                        if (errorMsg) setErrorMsg('');
-                        if (noticeMsg) setNoticeMsg('');
-                      }}
-                      placeholder="새 비밀번호 확인"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-[13.5px] text-slate-900 focus:border-slate-400 focus:bg-white focus:outline-none"
-                    />
-
-                    {errorMsg && (
-                      <p className="text-[12.5px] font-medium text-rose-600">{errorMsg}</p>
-                    )}
-                    {noticeMsg && (
-                      <p className="text-[12.5px] font-medium text-emerald-600">
-                        {noticeMsg}
-                      </p>
-                    )}
-
-                    <button
-                      type="submit"
-                      className="mt-1 h-10 w-full rounded-xl bg-slate-900 text-[13.5px] font-semibold text-white transition-colors hover:bg-slate-800 cursor-pointer"
-                    >
-                      비밀번호 변경 저장
-                    </button>
-                  </form>
-                </div>
-              )}
             </div>
           )}
         </motion.div>

@@ -90,7 +90,7 @@ export const INITIAL_SITE_REGISTRY: SiteRegistryState = {
       browserSyncStatus: 'done',
       familyLangLinkStatus: 'done',
       storageAndKeys:
-        '쿠키: haebol_lang (Domain=.haebol.com) · URL: ?lang= · localStorage: haebol_hub_lang_v1, haebol_admin_passcode_v1, haebol_admin_unlocked_v1, haebol_site_registry_v3',
+        '쿠키: haebol_lang (Domain=.haebol.com) · URL: ?lang= · localStorage: haebol_hub_lang_v1, haebol_site_registry_v3',
       hubReturnPath: '루트 허브 페이지 (하위 카드 링크 ?lang= 자동 부착, target="_blank")',
       techAndRouting: 'React 19 · Vite · Tailwind CSS v4 · TypeScript · 단일 페이지(SPA)',
       fontsAndIcons:
@@ -99,10 +99,11 @@ export const INITIAL_SITE_REGISTRY: SiteRegistryState = {
         '파비콘(/favicon.svg) 적용 · title/description/OG 텍스트 적용 · og:image 미등록',
       responsiveAndPrint:
         '모바일 2열 카드 + 좌우 끝선 밀착(edge-to-edge) · 8개 국어 한 줄 잘림 방지 · 인쇄 미사용',
-      backendAndApi: '순수 정적 프론트엔드 (외부 DB·API·인증 없음, localStorage만 사용)',
+      backendAndApi:
+        'Cloudflare Workers + Static Assets (/api/admin/auth/*, 환경 변수 ADMIN_PASSCODE 검증)',
       deployPipeline: '',
       seoAndAnalytics: '',
-      notes: '타이틀 더블클릭/더블탭으로 전체화면 관리자 진입 (초기 비번: haebol)',
+      notes: '타이틀 더블클릭/더블탭으로 전체화면 관리자 진입 (Cloudflare Workers ADMIN_PASSCODE Bearer 인증)',
       unlockRule: '해당 없음 (통합 허브)',
       pdfPrintPolicy: '해당 없음 (관리자 브랜드 소개 PNG 저장만 제공)',
     },
